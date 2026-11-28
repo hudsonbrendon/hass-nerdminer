@@ -1,13 +1,18 @@
 {
-    "domain": "nerdminer",
-    "name": "NerdMiner",
-    "codeowners": ["@hudsonbrendon"],
-    "config_flow": true,
-    "dependencies": [],
-    "documentation": "https://github.com/hudsonbrendon/hass-nerdminer",
-    "integration_type": "service",
-    "iot_class": "cloud_polling",
-    "issue_tracker": "https://github.com/hudsonbrendon/hass-nerdminer/issues",
-    "requirements": [],
-    "version": "0.2.0"
+  "domain": "nerdminer",
+  "name": "NerdMiner",
+  "codeowners": [
+    "@hudsonbrendon"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/hudsonbrendon/hass-nerdminer",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/hudsonbrendon/hass-nerdminer/issues",
+  "requirements": [],
+  "version": "1.0.0",
+  "zeroconf": [
+    "_nerdminer._tcp.local."
+  ]
 }

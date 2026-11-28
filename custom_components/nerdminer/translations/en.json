@@ -1,43 +1,249 @@
 {
-    "config": {
-        "step": {
-            "user": {
-                "title": "Add NerdMiner",
-                "description": "Enter your Bitcoin payout address to track mining stats from Public-Pool.",
-                "data": {
-                    "btc_address": "Bitcoin address"
-                }
-            }
-        },
-        "error": {
-            "cannot_connect": "Failed to reach Public-Pool API.",
-            "invalid_address": "That doesn't look like a valid Bitcoin address."
-        },
-        "abort": {
-            "already_configured": "This Bitcoin address is already configured."
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Add NerdMiner",
+        "description": "Enter the miner IP/host (LocalAPI firmware) and/or the Bitcoin payout address. With a host, the address is read from the miner.",
+        "data": {
+          "host": "Miner host (optional)",
+          "btc_address": "Bitcoin address"
         }
+      },
+      "zeroconf_confirm": {
+        "title": "NerdMiner found",
+        "description": "Add the NerdMiner at {host}, mining to {wallet}?"
+      },
+      "reconfigure": {
+        "title": "Reconfigure NerdMiner",
+        "data": {
+          "host": "Miner host (optional)",
+          "btc_address": "Bitcoin address"
+        }
+      }
     },
-    "options": {
-        "step": {
-            "init": {
-                "title": "NerdMiner options",
-                "data": {
-                    "scan_interval": "Scan interval (seconds)"
-                }
-            }
-        }
+    "error": {
+      "cannot_connect": "Failed to reach the pool API.",
+      "cannot_connect_miner": "Could not reach the miner local API (is it running the LocalAPI firmware?).",
+      "invalid_address": "That doesn't look like a valid Bitcoin address."
     },
-    "entity": {
-        "sensor": {
-            "hashrate": { "name": "Hashrate" },
-            "best_difficulty": { "name": "Best difficulty" },
-            "worker_best_difficulty": { "name": "Worker best difficulty" },
-            "workers_count": { "name": "Workers count" },
-            "start_time": { "name": "Start time" },
-            "last_seen": { "name": "Last seen" }
-        },
-        "binary_sensor": {
-            "online": { "name": "Online" }
-        }
+    "abort": {
+      "already_configured": "Already configured.",
+      "reconfigure_successful": "Reconfigured.",
+      "cannot_connect_miner": "Could not reach the miner local API."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "NerdMiner options",
+        "data": {
+          "scan_interval": "Pool polling interval (seconds)"
+        }
+      }
+    }
+  },
+  "device": {
+    "miner": {
+      "name": "NerdMiner"
+    },
+    "pool": {
+      "name": "NerdMiner pool account"
+    },
+    "network": {
+      "name": "Bitcoin network"
+    }
+  },
+  "entity": {
+    "sensor": {
+      "hashrate": {
+        "name": "Hashrate"
+      },
+      "hashrate_1h": {
+        "name": "Hashrate (1 h)"
+      },
+      "best_difficulty": {
+        "name": "Best difficulty"
+      },
+      "worker_best_difficulty": {
+        "name": "Session best difficulty"
+      },
+      "workers_count": {
+        "name": "Workers"
+      },
+      "accepted_shares": {
+        "name": "Accepted shares"
+      },
+      "accepted_shares_10min": {
+        "name": "Accepted shares (10 min)"
+      },
+      "accepted_shares_hour": {
+        "name": "Accepted shares (1 h)"
+      },
+      "accepted_shares_day": {
+        "name": "Accepted shares (24 h)"
+      },
+      "last_share": {
+        "name": "Last share"
+      },
+      "last_seen": {
+        "name": "Last seen"
+      },
+      "start_time": {
+        "name": "Session start"
+      },
+      "block_height": {
+        "name": "Block height"
+      },
+      "network_difficulty": {
+        "name": "Network difficulty"
+      },
+      "network_hashrate": {
+        "name": "Network hashrate"
+      },
+      "btc_price": {
+        "name": "Bitcoin price"
+      },
+      "block_reward": {
+        "name": "Block subsidy"
+      },
+      "block_reward_value": {
+        "name": "Block subsidy value"
+      },
+      "fee_fastest": {
+        "name": "Fee (next block)"
+      },
+      "fee_half_hour": {
+        "name": "Fee (30 min)"
+      },
+      "fee_hour": {
+        "name": "Fee (1 h)"
+      },
+      "difficulty_change": {
+        "name": "Next difficulty change"
+      },
+      "retarget_progress": {
+        "name": "Difficulty epoch progress"
+      },
+      "next_retarget": {
+        "name": "Next difficulty adjustment"
+      },
+      "blocks_to_halving": {
+        "name": "Blocks to halving"
+      },
+      "halving_date": {
+        "name": "Next halving"
+      },
+      "block_odds_per_day": {
+        "name": "Daily block odds (1 in)"
+      },
+      "expected_time_to_block": {
+        "name": "Expected time to a block"
+      },
+      "miner_hashrate": {
+        "name": "Hashrate"
+      },
+      "temperature": {
+        "name": "Temperature"
+      },
+      "state": {
+        "name": "State",
+        "state": {
+          "hashing": "Hashing",
+          "connecting": "Connecting",
+          "waiting_config": "Waiting for setup"
+        }
+      },
+      "boot_time": {
+        "name": "Running since"
+      },
+      "total_hashes": {
+        "name": "Total hashes"
+      },
+      "templates": {
+        "name": "Block templates"
+      },
+      "shares_32bit": {
+        "name": "32-bit shares"
+      },
+      "blocks_found": {
+        "name": "Blocks found"
+      },
+      "miner_best_difficulty": {
+        "name": "Best difficulty"
+      },
+      "miner_accepted": {
+        "name": "Accepted submissions"
+      },
+      "miner_rejected": {
+        "name": "Rejected submissions"
+      },
+      "pool_difficulty": {
+        "name": "Pool difficulty"
+      },
+      "rssi": {
+        "name": "WiFi signal"
+      },
+      "free_heap": {
+        "name": "Free memory"
+      },
+      "ip_address": {
+        "name": "IP address"
+      },
+      "wifi_ssid": {
+        "name": "WiFi network"
+      }
+    },
+    "binary_sensor": {
+      "online": {
+        "name": "Online on the pool"
+      },
+      "pool_connected": {
+        "name": "Connected to the pool"
+      }
+    },
+    "button": {
+      "restart": {
+        "name": "Restart"
+      },
+      "next_screen": {
+        "name": "Next screen"
+      },
+      "reset_config": {
+        "name": "Reset configuration"
+      }
+    },
+    "switch": {
+      "display": {
+        "name": "Display"
+      },
+      "save_stats": {
+        "name": "Save stats to flash"
+      }
+    },
+    "text": {
+      "wallet": {
+        "name": "Payout wallet"
+      },
+      "pool_url": {
+        "name": "Pool host"
+      },
+      "pool_password": {
+        "name": "Pool password"
+      }
+    },
+    "number": {
+      "pool_port": {
+        "name": "Pool port"
+      },
+      "timezone": {
+        "name": "UTC offset"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "Firmware"
+      }
+    }
+  }
 }

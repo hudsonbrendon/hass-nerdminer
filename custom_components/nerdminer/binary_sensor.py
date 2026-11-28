@@ -1,48 +1,42 @@
-"""Binary sensor platform for NerdMiner."""
+"""Binary sensors: address online on the pool, miner connected to the pool."""
+
 from __future__ import annotations
 
-from homeassistant.components.binary_sensor import (
-    BinarySensorDeviceClass,
-    BinarySensorEntity,
-)
-from homeassistant.config_entries import ConfigEntry
+from homeassistant.components.binary_sensor import BinarySensorDeviceClass, BinarySensorEntity
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
-from .const import ATTRIBUTION, BINARY_SENSOR_ONLINE, DOMAIN
-from .coordinator import NerdMinerCoordinator
+from .coordinator import NerdMinerConfigEntry
+from .entity import NerdMinerEntity
 
 
 async def async_setup_entry(
     hass: HomeAssistant,
-    entry: ConfigEntry,
-    async_add_entities: AddEntitiesCallback,
+    entry: NerdMinerConfigEntry,
+    async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
-    """Set up NerdMiner binary sensors."""
-    coordinator: NerdMinerCoordinator = hass.data[DOMAIN][entry.entry_id]
-    async_add_entities([NerdMinerOnlineSensor(coordinator)])
+    rt = entry.runtime_data
+    entities: list[BinarySensorEntity] = [PoolOnline(rt.pool, entry, "online")]
+    if rt.miner:
+        entities.append(MinerPoolConnected(rt.miner, entry, "pool_connected"))
+    async_add_entities(entities)
 
 
-class NerdMinerOnlineSensor(CoordinatorEntity[NerdMinerCoordinator], BinarySensorEntity):
-    """True when at least one worker is reporting to the pool."""
+class PoolOnline(NerdMinerEntity, BinarySensorEntity):
+    """On while at least one worker of the address is reporting to the pool."""
 
-    _attr_has_entity_name = True
-    _attr_attribution = ATTRIBUTION
     _attr_device_class = BinarySensorDeviceClass.CONNECTIVITY
-    _attr_translation_key = BINARY_SENSOR_ONLINE
-    _attr_name = "Online"
-
-    def __init__(self, coordinator: NerdMinerCoordinator) -> None:
-        super().__init__(coordinator)
-        self._attr_unique_id = f"{coordinator.btc_address}_{BINARY_SENSOR_ONLINE}"
-        self._attr_device_info = {
-            "identifiers": {(DOMAIN, coordinator.btc_address)},
-            "name": f"NerdMiner {coordinator.btc_address[:10]}…",
-            "manufacturer": "Public-Pool",
-            "model": "Solo Bitcoin Miner",
-        }
 
     @property
     def is_on(self) -> bool:
-        return self.coordinator.data.workers_count > 0
+        return bool(self.data.get("workersCount"))
+
+
+class MinerPoolConnected(NerdMinerEntity, BinarySensorEntity):
+    """On while the miner holds a subscribed stratum session."""
+
+    _attr_device_class = BinarySensorDeviceClass.CONNECTIVITY
+
+    @property
+    def is_on(self) -> bool:
+        return bool(self.data.get("pool_connected") and self.data.get("pool_subscribed"))

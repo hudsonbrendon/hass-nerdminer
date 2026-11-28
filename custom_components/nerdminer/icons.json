@@ -1,15 +1,198 @@
 {
-    "entity": {
-        "sensor": {
-            "hashrate": { "default": "mdi:pickaxe" },
-            "best_difficulty": { "default": "mdi:trophy" },
-            "worker_best_difficulty": { "default": "mdi:medal" },
-            "workers_count": { "default": "mdi:server-network" },
-            "start_time": { "default": "mdi:clock-start" },
-            "last_seen": { "default": "mdi:clock-check" }
-        },
-        "binary_sensor": {
-            "online": { "default": "mdi:lan-connect", "state": { "off": "mdi:lan-disconnect" } }
+  "entity": {
+    "sensor": {
+      "hashrate": {
+        "default": "mdi:pickaxe"
+      },
+      "hashrate_1h": {
+        "default": "mdi:pickaxe"
+      },
+      "best_difficulty": {
+        "default": "mdi:trophy"
+      },
+      "worker_best_difficulty": {
+        "default": "mdi:medal"
+      },
+      "workers_count": {
+        "default": "mdi:server-network"
+      },
+      "accepted_shares": {
+        "default": "mdi:check-decagram"
+      },
+      "accepted_shares_10min": {
+        "default": "mdi:check-decagram-outline"
+      },
+      "accepted_shares_hour": {
+        "default": "mdi:check-decagram-outline"
+      },
+      "accepted_shares_day": {
+        "default": "mdi:check-decagram-outline"
+      },
+      "last_share": {
+        "default": "mdi:clock-check"
+      },
+      "last_seen": {
+        "default": "mdi:clock-check-outline"
+      },
+      "start_time": {
+        "default": "mdi:clock-start"
+      },
+      "block_height": {
+        "default": "mdi:cube-outline"
+      },
+      "network_difficulty": {
+        "default": "mdi:chart-bell-curve"
+      },
+      "network_hashrate": {
+        "default": "mdi:earth"
+      },
+      "btc_price": {
+        "default": "mdi:bitcoin"
+      },
+      "block_reward": {
+        "default": "mdi:gift"
+      },
+      "block_reward_value": {
+        "default": "mdi:cash-multiple"
+      },
+      "fee_fastest": {
+        "default": "mdi:speedometer"
+      },
+      "fee_half_hour": {
+        "default": "mdi:speedometer-medium"
+      },
+      "fee_hour": {
+        "default": "mdi:speedometer-slow"
+      },
+      "difficulty_change": {
+        "default": "mdi:swap-vertical"
+      },
+      "retarget_progress": {
+        "default": "mdi:progress-clock"
+      },
+      "next_retarget": {
+        "default": "mdi:calendar-clock"
+      },
+      "blocks_to_halving": {
+        "default": "mdi:scissors-cutting"
+      },
+      "halving_date": {
+        "default": "mdi:calendar-star"
+      },
+      "block_odds_per_day": {
+        "default": "mdi:dice-multiple"
+      },
+      "expected_time_to_block": {
+        "default": "mdi:timer-sand"
+      },
+      "miner_hashrate": {
+        "default": "mdi:pickaxe"
+      },
+      "temperature": {
+        "default": "mdi:thermometer"
+      },
+      "state": {
+        "default": "mdi:state-machine"
+      },
+      "boot_time": {
+        "default": "mdi:power"
+      },
+      "total_hashes": {
+        "default": "mdi:counter"
+      },
+      "templates": {
+        "default": "mdi:file-document-multiple"
+      },
+      "shares_32bit": {
+        "default": "mdi:star-four-points"
+      },
+      "blocks_found": {
+        "default": "mdi:party-popper"
+      },
+      "miner_best_difficulty": {
+        "default": "mdi:trophy-variant"
+      },
+      "miner_accepted": {
+        "default": "mdi:check"
+      },
+      "miner_rejected": {
+        "default": "mdi:close"
+      },
+      "pool_difficulty": {
+        "default": "mdi:target"
+      },
+      "rssi": {
+        "default": "mdi:wifi"
+      },
+      "free_heap": {
+        "default": "mdi:memory"
+      },
+      "ip_address": {
+        "default": "mdi:ip-network"
+      },
+      "wifi_ssid": {
+        "default": "mdi:wifi-settings"
+      }
+    },
+    "binary_sensor": {
+      "online": {
+        "default": "mdi:lan-connect",
+        "state": {
+          "off": "mdi:lan-disconnect"
         }
+      },
+      "pool_connected": {
+        "default": "mdi:lan-connect",
+        "state": {
+          "off": "mdi:lan-disconnect"
+        }
+      }
+    },
+    "button": {
+      "restart": {
+        "default": "mdi:restart"
+      },
+      "next_screen": {
+        "default": "mdi:page-next"
+      },
+      "reset_config": {
+        "default": "mdi:backup-restore"
+      }
+    },
+    "switch": {
+      "display": {
+        "default": "mdi:monitor",
+        "state": {
+          "off": "mdi:monitor-off"
+        }
+      },
+      "save_stats": {
+        "default": "mdi:content-save"
+      }
+    },
+    "text": {
+      "wallet": {
+        "default": "mdi:wallet"
+      },
+      "pool_url": {
+        "default": "mdi:server"
+      },
+      "pool_password": {
+        "default": "mdi:form-textbox-password"
+      }
+    },
+    "number": {
+      "pool_port": {
+        "default": "mdi:numeric"
+      },
+      "timezone": {
+        "default": "mdi:map-clock"
+      }
+    },
+    "update": {
+      "firmware": {
+        "default": "mdi:chip"
+      }
     }
+  }
 }
