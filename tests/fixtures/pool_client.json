@@ -1,0 +1,37 @@
+{
+ "bestDifficulty": "137737033479808.38",
+ "workersCount": 1,
+ "accounting": {
+  "totalAcceptedShares": 369446,
+  "totalCreditedDifficulty": 16555528800,
+  "acceptedSharesLast10Minutes": 22,
+  "creditedDifficultyLast10Minutes": 720896,
+  "acceptedSharesLastHour": 155,
+  "creditedDifficultyLastHour": 5079040,
+  "acceptedSharesLastDay": 3619,
+  "creditedDifficultyLastDay": 122036512,
+  "hashRateLast10Minutes": 5160374573028.693,
+  "hashRateLastHour": 6059530748632.178,
+  "bestSubmissionDifficulty": 137737033479808.38,
+  "bestSubmissionDifficultyAt": null,
+  "workSinceLastBlock": 0,
+  "currentRoundAcceptedShares": 0,
+  "currentRoundNetworkDifficulty": 0,
+  "networkDifficultyPercent": 0,
+  "blockCandidateCount": 0,
+  "latestShareAt": "2026-11-28T06:40:00.000Z",
+  "protocolBreakdown": []
+ },
+ "expectedPayout": null,
+ "workers": [
+  {
+   "sessionId": "1e9b1600",
+   "name": "nano3s_bravo",
+   "payoutMode": "solo",
+   "bestDifficulty": "112907973.86",
+   "hashRate": 6719830418673.929,
+   "startTime": "2026-11-27T12:59:52.216Z",
+   "lastSeen": "2026-11-28T07:46:38.708Z"
+  }
+ ]
+}

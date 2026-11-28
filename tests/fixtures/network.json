@@ -1,0 +1,28 @@
+{
+ "height": 977911,
+ "adjustment": {
+  "progressPercent": 7.490079365079365,
+  "difficultyChange": -4.751322991046125,
+  "estimatedRetargetDate": 1797029927430,
+  "remainingBlocks": 1865,
+  "remainingTime": 1177154430,
+  "previousRetarget": 7.61371412391162,
+  "previousTime": 1795756640,
+  "nextRetargetHeight": 979776,
+  "timeAvg": 636642,
+  "adjustedTimeAvg": 631182,
+  "timeOffset": 0,
+  "expectedBlocks": 160.22166666666666
+ },
+ "fees": {
+  "fastestFee": 4,
+  "halfHourFee": 3,
+  "hourFee": 1,
+  "economyFee": 1,
+  "minimumFee": 1
+ },
+ "hashrate": {
+  "currentHashrate": 1.006047307116739e+21,
+  "currentDifficulty": 145088938867954.3
+ }
+}

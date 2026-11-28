@@ -1,19 +1,24 @@
 """Constants for the NerdMiner integration."""
 
 DOMAIN = "nerdminer"
-DEFAULT_SCAN_INTERVAL = 30  # seconds
-API_BASE_URL = "https://public-pool.io:40557/api/client"
+
 CONF_BTC_ADDRESS = "btc_address"
+CONF_HOST = "host"
+CONF_MAC = "mac"
 CONF_SCAN_INTERVAL = "scan_interval"
 
-# Attribution shown in HA UI
-ATTRIBUTION = "Data provided by Public-Pool"
+DEFAULT_SCAN_INTERVAL = 30  # pool polling, seconds
+MINER_SCAN_INTERVAL = 10  # local API polling, seconds
+NETWORK_SCAN_INTERVAL = 300  # network/price polling, seconds
 
-# Entity keys (used as unique_id suffixes and translation keys)
-SENSOR_HASHRATE = "hashrate"
-SENSOR_BEST_DIFFICULTY = "best_difficulty"
-SENSOR_WORKER_BEST_DIFFICULTY = "worker_best_difficulty"
-SENSOR_WORKERS_COUNT = "workers_count"
-SENSOR_START_TIME = "start_time"
-SENSOR_LAST_SEEN = "last_seen"
-BINARY_SENSOR_ONLINE = "online"
+PUBLIC_POOL_API = "https://public-pool.io:40557/api"
+MEMPOOL_API = "https://mempool.space/api"
+COINGECKO_PRICE = "https://api.coingecko.com/api/v3/simple/price"
+
+# Firmware fork that adds the local API (mDNS _nerdminer._tcp, /api/system/info, OTA).
+FIRMWARE_REPO = "hudsonbrendon/NerdMiner_v2"
+FIRMWARE_ASSET = "NerdminerV2-LocalAPI_firmware.bin"
+
+ATTRIBUTION = "Data provided by Public-Pool, mempool.space and CoinGecko"
+
+HALVING_INTERVAL = 210_000

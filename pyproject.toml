@@ -1,7 +1,7 @@
 [project]
 name = "hass-nerdminer"
-version = "0.2.0"
-description = "Home Assistant integration for NerdMiner V2 via Public-Pool API"
+version = "1.0.0"
+description = "Home Assistant integration for NerdMiner V2 (pool, Bitcoin network and local miner API)"
 requires-python = ">=3.12"
 license = { text = "MIT" }
 authors = [{ name = "Hudson Brendon", email = "contato.hudsonbrendon@gmail.com" }]
@@ -23,6 +23,8 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "N", "UP", "B", "A", "C4", "RET", "SIM", "ARG"]
+# HA platform signatures and value_fn lambdas take arguments they may not use.
+ignore = ["ARG001", "ARG002", "ARG005"]
 
 [tool.mypy]
 python_version = "3.12"
