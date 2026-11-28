@@ -136,3 +136,23 @@ async def test_flow_rejects_bad_address(hass: HomeAssistant, apis: AiohttpClient
         result["flow_id"], {CONF_BTC_ADDRESS: "not-an-address"}
     )
     assert result["errors"] == {CONF_BTC_ADDRESS: "invalid_address"}
+
+
+async def test_stale_device_can_be_removed(hass: HomeAssistant, apis: AiohttpClientMocker) -> None:
+    from homeassistant.helpers import device_registry as dr
+
+    from custom_components.nerdminer import async_remove_config_entry_device
+
+    entry = await _setup(hass, {CONF_BTC_ADDRESS: ADDR})
+    reg = dr.async_get(hass)
+    stale = reg.async_get_or_create(
+        config_entry_id=entry.entry_id, identifiers={(DOMAIN, "bc1qold")}
+    )
+    live_id = (
+        er.async_get(hass)
+        .async_get(er.async_get(hass).async_get_entity_id("sensor", DOMAIN, f"{ADDR}_hashrate"))
+        .device_id
+    )
+    live = reg.async_get(live_id)
+    assert await async_remove_config_entry_device(hass, entry, stale)
+    assert not await async_remove_config_entry_device(hass, entry, live)
