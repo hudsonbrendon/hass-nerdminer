@@ -159,17 +159,25 @@ async def test_stale_device_can_be_removed(hass: HomeAssistant, apis: AiohttpCli
 
 
 async def test_transient_errors_keep_last_data(
-    hass: HomeAssistant, apis: AiohttpClientMocker
+    hass: HomeAssistant, apis: AiohttpClientMocker, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """A few failed polls (pool hiccups, miner busy) must not flap entities to unavailable."""
+    """Pool hiccups shorter than the soft window must not flap entities to unavailable."""
+    import custom_components.nerdminer.coordinator as coord
+
+    now = [1000.0]
+    monkeypatch.setattr(coord.time, "monotonic", lambda: now[0])
     entry = await _setup(hass, {CONF_BTC_ADDRESS: ADDR})
     pool = entry.runtime_data.pool
+    await pool.async_refresh()  # success at t=1000
     apis.clear_requests()
     apis.get(f"{PUBLIC_POOL_API}/client/{ADDR}", exc=TimeoutError)
-    for _ in range(3):
+    for _ in range(9):  # 9 failed polls within 5 min
+        now[0] += 30
         await pool.async_refresh()
         assert pool.last_update_success
         assert _state(hass, f"{ADDR}_workers_count") == "1"
-    await pool.async_refresh()  # 4th consecutive failure: give up
+    now[0] += 60  # past the window
+    await pool.async_refresh()
     assert not pool.last_update_success
     assert _state(hass, f"{ADDR}_workers_count") == "unavailable"
+    assert "TimeoutError" in str(pool.last_exception)

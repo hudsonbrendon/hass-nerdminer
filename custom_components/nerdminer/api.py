@@ -22,7 +22,7 @@ async def _request(session: aiohttp.ClientSession, method: str, url: str, **kwar
                 raise NerdMinerApiError(f"HTTP {resp.status} from {url}")
             return await resp.json(content_type=None)
     except (aiohttp.ClientError, TimeoutError) as err:
-        raise NerdMinerApiError(f"{url}: {err or type(err).__name__}") from err
+        raise NerdMinerApiError(f"{url}: {str(err) or type(err).__name__}") from err
 
 
 def pool_api_url(pool_url: str | None, pool_port: int | None) -> str:
