@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import time
 from dataclasses import dataclass
 from datetime import timedelta
 from typing import Any
@@ -30,21 +31,20 @@ class _Coordinator(DataUpdateCoordinator[dict[str, Any]]):
     async def _fetch(self) -> dict[str, Any]:
         raise NotImplementedError
 
-    # Public-Pool resets connections now and then and the miner's single-threaded web server
-    # misses a poll while busy; ride out short hiccups instead of flapping to unavailable.
-    MAX_SOFT_FAILURES = 3
-    _soft_failures = 0
+    # Public-Pool resets connections for minutes at a time and the miner's single-threaded web
+    # server misses a poll while busy; keep the last good data for a while instead of flapping.
+    SOFT_WINDOW = 300  # seconds
+    _last_ok = 0.0
 
     async def _async_update_data(self) -> dict[str, Any]:
         try:
             data = await self._fetch()
         except NerdMinerApiError as err:
-            if self.data is not None and self._soft_failures < self.MAX_SOFT_FAILURES:
-                self._soft_failures += 1
+            if self.data is not None and time.monotonic() - self._last_ok < self.SOFT_WINDOW:
                 self.logger.debug("%s: keeping last data after error: %s", self.name, err)
                 return self.data
             raise UpdateFailed(str(err)) from err
-        self._soft_failures = 0
+        self._last_ok = time.monotonic()
         return data
 
 
