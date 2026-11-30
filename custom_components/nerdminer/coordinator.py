@@ -30,11 +30,22 @@ class _Coordinator(DataUpdateCoordinator[dict[str, Any]]):
     async def _fetch(self) -> dict[str, Any]:
         raise NotImplementedError
 
+    # Public-Pool resets connections now and then and the miner's single-threaded web server
+    # misses a poll while busy; ride out short hiccups instead of flapping to unavailable.
+    MAX_SOFT_FAILURES = 3
+    _soft_failures = 0
+
     async def _async_update_data(self) -> dict[str, Any]:
         try:
-            return await self._fetch()
+            data = await self._fetch()
         except NerdMinerApiError as err:
+            if self.data is not None and self._soft_failures < self.MAX_SOFT_FAILURES:
+                self._soft_failures += 1
+                self.logger.debug("%s: keeping last data after error: %s", self.name, err)
+                return self.data
             raise UpdateFailed(str(err)) from err
+        self._soft_failures = 0
+        return data
 
 
 class PoolCoordinator(_Coordinator):
