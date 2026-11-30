@@ -29,7 +29,7 @@ mining**: no HTTP server, no mDNS, and no OTA (its `huge_app` partition table ha
 slot). Settings live in `/config.json` on SPIFFS and can only be changed through the
 `NerdMinerAP` captive portal. So without a firmware change, Home Assistant can only see what
 the pool reports. The [fork](https://github.com/hudsonbrendon/NerdMiner_v2/tree/feat/local-api)
-adds a small local API, mDNS discovery (`_nerdminer._tcp`) and OTA, keeping mining untouched.
+adds a small local API, mDNS discovery (`_nerdminer._tcp`) and OTA, keeping mining untouched. Evidence (REA + Ghidra on the stock binary): [docs/firmware-re.md](docs/firmware-re.md).
 
 ### Controls (LocalAPI firmware)
 
