@@ -156,3 +156,20 @@ async def test_stale_device_can_be_removed(hass: HomeAssistant, apis: AiohttpCli
     live = reg.async_get(live_id)
     assert await async_remove_config_entry_device(hass, entry, stale)
     assert not await async_remove_config_entry_device(hass, entry, live)
+
+
+async def test_transient_errors_keep_last_data(
+    hass: HomeAssistant, apis: AiohttpClientMocker
+) -> None:
+    """A few failed polls (pool hiccups, miner busy) must not flap entities to unavailable."""
+    entry = await _setup(hass, {CONF_BTC_ADDRESS: ADDR})
+    pool = entry.runtime_data.pool
+    apis.clear_requests()
+    apis.get(f"{PUBLIC_POOL_API}/client/{ADDR}", exc=TimeoutError)
+    for _ in range(3):
+        await pool.async_refresh()
+        assert pool.last_update_success
+        assert _state(hass, f"{ADDR}_workers_count") == "1"
+    await pool.async_refresh()  # 4th consecutive failure: give up
+    assert not pool.last_update_success
+    assert _state(hass, f"{ADDR}_workers_count") == "unavailable"
