@@ -91,6 +91,12 @@ async def test_miner_entities_and_wallet_change(
     assert _state(hass, f"{mac}_miner_hashrate") == "48.7"
     assert _state(hass, f"{mac}_temperature") == "41.5"
     assert _state(hass, f"{mac}_best_hash_difficulty") == "0.0142"
+    assert _state(hass, f"{mac}_reset_reason") == "software"
+    boot = _state(hass, f"{mac}_boot_time")
+    coordinator = entry.runtime_data.miner
+    coordinator.data = {**coordinator.data, "uptime_s": coordinator.data["uptime_s"] + 40}
+    coordinator.async_update_listeners()  # same boot seen 40 s later must not move
+    assert _state(hass, f"{mac}_boot_time") == boot
     assert _state(hass, f"{mac}_state") == "hashing"
     assert _state(hass, f"{mac}_pool_connected", "binary_sensor") == "on"
     assert _state(hass, f"{mac}_wallet", "text") == ADDR

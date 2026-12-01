@@ -135,6 +135,9 @@
       },
       "best_hash_difficulty": {
         "default": "mdi:chart-bell-curve-cumulative"
+      },
+      "reset_reason": {
+        "default": "mdi:restart-alert"
       }
     },
     "binary_sensor": {

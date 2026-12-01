@@ -195,6 +195,21 @@
       },
       "best_hash_difficulty": {
         "name": "Melhor dificuldade local (sessão)"
+      },
+      "reset_reason": {
+        "name": "Motivo do último reinício",
+        "state": {
+          "power_on": "Ligado na energia",
+          "software": "Reinício por software",
+          "panic": "Travamento (panic)",
+          "interrupt_watchdog": "Watchdog de interrupção",
+          "task_watchdog": "Watchdog de tarefa",
+          "watchdog": "Watchdog",
+          "brownout": "Queda de tensão (brownout)",
+          "deep_sleep": "Deep sleep",
+          "external": "Reset externo",
+          "unknown": "Desconhecido"
+        }
       }
     },
     "binary_sensor": {
