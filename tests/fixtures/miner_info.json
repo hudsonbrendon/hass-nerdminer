@@ -1,5 +1,5 @@
 {
- "version": "V1.8.3-api.1",
+ "version": "V1.8.3-api.4",
  "api_version": 1,
  "board": "NerdminerV2",
  "chip": "ESP32-S3",
@@ -32,5 +32,6 @@
   "pool_password": "x",
   "timezone": -3,
   "save_stats": false
- }
+ },
+ "best_hash_difficulty": 0.0142
 }

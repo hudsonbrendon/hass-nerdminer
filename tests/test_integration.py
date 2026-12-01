@@ -90,6 +90,7 @@ async def test_miner_entities_and_wallet_change(
     entry = await _setup(hass, {CONF_BTC_ADDRESS: ADDR, CONF_HOST: HOST, CONF_MAC: mac})
     assert _state(hass, f"{mac}_miner_hashrate") == "48.7"
     assert _state(hass, f"{mac}_temperature") == "41.5"
+    assert _state(hass, f"{mac}_best_hash_difficulty") == "0.0142"
     assert _state(hass, f"{mac}_state") == "hashing"
     assert _state(hass, f"{mac}_pool_connected", "binary_sensor") == "on"
     assert _state(hass, f"{mac}_wallet", "text") == ADDR
