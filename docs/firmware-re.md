@@ -15,3 +15,13 @@ The REA MCP server alone rejects it (`unsupported ELF architecture`, Ghidra not 
 
 Conclusion: stock firmware exposes nothing on the LAN while mining → Home Assistant could only
 read the pool. Hence the LocalAPI fork (hudsonbrendon/NerdMiner_v2, feat/local-api).
+
+## Stack overflow in the merkle root string (fixed in api.7)
+
+| Evidence | Finding |
+|---|---|
+| ev_15468894a601… (trace "merkle sha") | string at 0x3c18b076 referenced from FUN_42009a08 (calculateMiningData) |
+| ev_3a701c7d5262… (decompile FUN_42009a08) | loop at decompile lines 177–182 writes 64 hex chars from `local_98` (frame −0x98) with `%02x`; line 183 `uStack_57 = 0` stores at frame −0x57, i.e. offset 0x41 = 65 from the buffer start → `merkle_root[65] = 0` on a `char[65]`, one byte past the end, on every new job |
+
+The same binary is the user's flashed V1.8.3 build; the device showed `interrupt_watchdog`
+resets every few hours (reset_reason from api.5) before the fix.
