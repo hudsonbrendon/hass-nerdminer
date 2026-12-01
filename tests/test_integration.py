@@ -188,3 +188,16 @@ async def test_transient_errors_keep_last_data(
     assert not pool.last_update_success
     assert _state(hass, f"{ADDR}_workers_count") == "unavailable"
     assert "TimeoutError" in str(pool.last_exception)
+
+
+async def test_online_for_slow_miner_without_live_worker(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker, apis: AiohttpClientMocker
+) -> None:
+    """Public-Pool drops a worker 5 min after its last share; a NerdMiner shares every few hours."""
+    slow = {**POOL, "workersCount": 0, "workers": []}
+    slow["accounting"] = {**POOL["accounting"], "acceptedSharesLastDay": 1}
+    apis.clear_requests()
+    apis.get(f"{PUBLIC_POOL_API}/client/{ADDR}", json=slow)
+    apis.get(f"{MEMPOOL_API}/blocks/tip/height", text="1")
+    await _setup(hass, {CONF_BTC_ADDRESS: ADDR})
+    assert _state(hass, f"{ADDR}_online", "binary_sensor") == "on"
