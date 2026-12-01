@@ -23,13 +23,19 @@ async def async_setup_entry(
 
 
 class PoolOnline(NerdMinerEntity, BinarySensorEntity):
-    """On while at least one worker of the address is reporting to the pool."""
+    """On while the address has a live worker or got a share accepted in the last 24 h.
+
+    Public-Pool drops a worker 5 minutes after its last share, and a NerdMiner at pool
+    difficulty 1 shares only every few hours, so workersCount alone reads offline most
+    of the time.
+    """
 
     _attr_device_class = BinarySensorDeviceClass.CONNECTIVITY
 
     @property
     def is_on(self) -> bool:
-        return bool(self.data.get("workersCount"))
+        accounting = self.data.get("accounting") or {}
+        return bool(self.data.get("workersCount") or accounting.get("acceptedSharesLastDay"))
 
 
 class MinerPoolConnected(NerdMinerEntity, BinarySensorEntity):
