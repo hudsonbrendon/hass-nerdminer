@@ -129,7 +129,7 @@ def _boot_time(d: Data) -> datetime | None:
     uptime = d.get("uptime_s")
     if uptime is None:
         return None
-    return (dt_util.utcnow() - timedelta(seconds=uptime)).replace(second=0, microsecond=0)
+    return (dt_util.utcnow() - timedelta(seconds=uptime)).replace(microsecond=0)
 
 
 def _workers_max(d: Data, key: str) -> float | None:
@@ -392,6 +392,24 @@ MINER_SENSORS: tuple[NerdMinerSensorDescription, ...] = (
         value_fn=lambda d, rt: _num(d.get("pool_difficulty")),
     ),
     NerdMinerSensorDescription(
+        key="reset_reason",
+        device_class=SensorDeviceClass.ENUM,
+        options=[
+            "power_on",
+            "software",
+            "panic",
+            "interrupt_watchdog",
+            "task_watchdog",
+            "watchdog",
+            "brownout",
+            "deep_sleep",
+            "external",
+            "unknown",
+        ],
+        entity_category=DIAG,
+        value_fn=lambda d, rt: d.get("reset_reason"),
+    ),
+    NerdMinerSensorDescription(
         key="rssi",
         device_class=SensorDeviceClass.SIGNAL_STRENGTH,
         native_unit_of_measurement=SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
@@ -444,8 +462,16 @@ class NerdMinerSensor(NerdMinerEntity, SensorEntity):
         if description.device_class == SensorDeviceClass.MONETARY:
             self._attr_native_unit_of_measurement = coordinator.hass.config.currency
 
+    _boot: datetime | None = None
+
     @property
     def native_value(self) -> Any:
         if self.coordinator.data is None:
             return None
-        return self.entity_description.value_fn(self.data, self.entry.runtime_data)
+        value = self.entity_description.value_fn(self.data, self.entry.runtime_data)
+        if self.entity_description.key == "boot_time" and value is not None:
+            # now - uptime jitters by poll latency; only a real reboot moves it (> 2 min).
+            if self._boot is None or abs((value - self._boot).total_seconds()) > 120:
+                self._boot = value
+            return self._boot
+        return value

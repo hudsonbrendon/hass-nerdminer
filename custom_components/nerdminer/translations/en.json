@@ -195,6 +195,21 @@
       },
       "best_hash_difficulty": {
         "name": "Best hash difficulty (session)"
+      },
+      "reset_reason": {
+        "name": "Last reset reason",
+        "state": {
+          "power_on": "Power on",
+          "software": "Software restart",
+          "panic": "Crash (panic)",
+          "interrupt_watchdog": "Interrupt watchdog",
+          "task_watchdog": "Task watchdog",
+          "watchdog": "Watchdog",
+          "brownout": "Brownout (low voltage)",
+          "deep_sleep": "Deep sleep",
+          "external": "External reset",
+          "unknown": "Unknown"
+        }
       }
     },
     "binary_sensor": {
