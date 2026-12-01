@@ -192,6 +192,9 @@
       },
       "wifi_ssid": {
         "name": "Rede Wi-Fi"
+      },
+      "best_hash_difficulty": {
+        "name": "Melhor dificuldade local (sessão)"
       }
     },
     "binary_sensor": {

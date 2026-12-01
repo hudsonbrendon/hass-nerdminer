@@ -370,6 +370,12 @@ MINER_SENSORS: tuple[NerdMinerSensorDescription, ...] = (
         value_fn=lambda d, rt: _num(d.get("best_difficulty")),
     ),
     NerdMinerSensorDescription(
+        key="best_hash_difficulty",
+        state_class=MEASURE,
+        suggested_display_precision=4,
+        value_fn=lambda d, rt: _num(d.get("best_hash_difficulty")),
+    ),
+    NerdMinerSensorDescription(
         key="miner_accepted",
         state_class=TOTAL_INC,
         value_fn=lambda d, rt: d.get("accepted"),

@@ -132,6 +132,9 @@
       },
       "wifi_ssid": {
         "default": "mdi:wifi-settings"
+      },
+      "best_hash_difficulty": {
+        "default": "mdi:chart-bell-curve-cumulative"
       }
     },
     "binary_sensor": {
