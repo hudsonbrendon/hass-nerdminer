@@ -7,10 +7,11 @@ from typing import Any
 
 import aiohttp
 from homeassistant.components.update import UpdateEntity, UpdateEntityFeature
-from homeassistant.core import HomeAssistant
+from homeassistant.core import CALLBACK_TYPE, HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
+from homeassistant.helpers.event import async_call_later
 
 from .api import NerdMinerApiError
 from .const import FIRMWARE_ASSET, FIRMWARE_REPO
@@ -18,6 +19,7 @@ from .coordinator import NerdMinerConfigEntry
 from .entity import NerdMinerEntity
 
 SCAN_INTERVAL = timedelta(hours=6)
+RETRY_DELAY = 300  # seconds
 RELEASES = f"https://api.github.com/repos/{FIRMWARE_REPO}/releases/latest"
 
 
@@ -39,6 +41,17 @@ class FirmwareUpdate(NerdMinerEntity, UpdateEntity):
     _attr_should_poll = True
     _attr_title = "NerdMiner LocalAPI"
     _asset_url: str | None = None
+    _retry: CALLBACK_TYPE | None = None
+
+    async def _async_retry(self, _now: Any) -> None:
+        self._retry = None
+        await self.async_update()
+        self.async_write_ha_state()
+
+    async def async_will_remove_from_hass(self) -> None:
+        if self._retry:
+            self._retry()
+        await super().async_will_remove_from_hass()
 
     @property
     def installed_version(self) -> str | None:
@@ -49,12 +62,18 @@ class FirmwareUpdate(NerdMinerEntity, UpdateEntity):
 
     async def async_update(self) -> None:
         session = async_get_clientsession(self.hass)
+        release: dict[str, Any] | None = None
         try:
             async with session.get(RELEASES, timeout=aiohttp.ClientTimeout(total=20)) as resp:
-                if resp.status != 200:
-                    return
-                release: dict[str, Any] = await resp.json()
+                if resp.status == 200:
+                    release = await resp.json()
         except (aiohttp.ClientError, TimeoutError):
+            pass
+        if release is None:
+            # Network is often not up yet right after an HA boot; retry soon instead of
+            # staying unknown until the next 6-hour poll.
+            if self._retry is None:
+                self._retry = async_call_later(self.hass, RETRY_DELAY, self._async_retry)
             return
         asset = next((a for a in release.get("assets", []) if a["name"] == FIRMWARE_ASSET), None)
         if asset:

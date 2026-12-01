@@ -74,6 +74,8 @@ async def test_pool_and_network(hass: HomeAssistant, apis: AiohttpClientMocker) 
     net = f"{entry.entry_id}_network_"
     assert _state(hass, net + "block_height") == str(NET["height"])
     assert _state(hass, net + "block_reward") == "3.125"
+    assert _state(hass, net + "blocks_to_retarget") == str(NET["adjustment"]["remainingBlocks"])
+    assert _state(hass, f"{ADDR}_block_candidates") == str(acc["blockCandidateCount"])
     assert _state(hass, net + "btc_price") == "60000.0"
     # Solo odds: hashrate * 86400 / (difficulty * 2^32) blocks per day.
     bpd = acc["hashRateLast10Minutes"] * 86400 / (NET["hashrate"]["currentDifficulty"] * 2**32)
@@ -92,6 +94,8 @@ async def test_miner_entities_and_wallet_change(
     assert _state(hass, f"{mac}_temperature") == "41.5"
     assert _state(hass, f"{mac}_best_hash_difficulty") == "0.0142"
     assert _state(hass, f"{mac}_reset_reason") == "software"
+    assert _state(hass, f"{mac}_screen") == "1"
+    assert _state(hass, f"{mac}_candidates_16bit") == "1093"
     boot = _state(hass, f"{mac}_boot_time")
     coordinator = entry.runtime_data.miner
     coordinator.data = {**coordinator.data, "uptime_s": coordinator.data["uptime_s"] + 40}
@@ -201,3 +205,32 @@ async def test_online_for_slow_miner_without_live_worker(
     apis.get(f"{MEMPOOL_API}/blocks/tip/height", text="1")
     await _setup(hass, {CONF_BTC_ADDRESS: ADDR})
     assert _state(hass, f"{ADDR}_online", "binary_sensor") == "on"
+
+
+async def test_firmware_update_retries_after_failed_check(
+    hass: HomeAssistant, apis: AiohttpClientMocker
+) -> None:
+    """A failed GitHub check at boot must retry soon instead of staying unknown for 6 h."""
+    from datetime import timedelta
+
+    from homeassistant.util import dt as dt_util
+    from pytest_homeassistant_custom_component.common import async_fire_time_changed
+
+    mac = MINER["mac"]
+    await _setup(hass, {CONF_BTC_ADDRESS: ADDR, CONF_HOST: HOST, CONF_MAC: mac})
+    assert _state(hass, f"{mac}_firmware", "update") == "unknown"  # GitHub 404 in fixture
+    apis.clear_requests()
+    apis.get(f"http://{HOST}/api/system/info", json=MINER)
+    apis.get(f"{PUBLIC_POOL_API}/client/{ADDR}", json=POOL)
+    apis.get(
+        RELEASES,
+        json={
+            "tag_name": "v1.8.3-api.5",
+            "html_url": "https://example/r",
+            "body": "",
+            "assets": [{"name": "NerdminerV2-LocalAPI_firmware.bin", "browser_download_url": "u"}],
+        },
+    )
+    async_fire_time_changed(hass, dt_util.utcnow() + timedelta(minutes=6))
+    await hass.async_block_till_done()
+    assert _state(hass, f"{mac}_firmware", "update") == "off"  # installed == latest

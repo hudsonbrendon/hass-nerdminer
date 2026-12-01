@@ -138,6 +138,39 @@
       },
       "reset_reason": {
         "default": "mdi:restart-alert"
+      },
+      "credited_difficulty": {
+        "default": "mdi:sigma"
+      },
+      "credited_difficulty_day": {
+        "default": "mdi:sigma"
+      },
+      "block_candidates": {
+        "default": "mdi:cube-scan"
+      },
+      "fee_economy": {
+        "default": "mdi:speedometer-slow"
+      },
+      "fee_minimum": {
+        "default": "mdi:speedometer-slow"
+      },
+      "blocks_to_retarget": {
+        "default": "mdi:counter"
+      },
+      "previous_retarget": {
+        "default": "mdi:history"
+      },
+      "block_time_avg": {
+        "default": "mdi:timer-outline"
+      },
+      "hostname": {
+        "default": "mdi:dns"
+      },
+      "candidates_16bit": {
+        "default": "mdi:counter"
+      },
+      "screen": {
+        "default": "mdi:monitor-dashboard"
       }
     },
     "binary_sensor": {

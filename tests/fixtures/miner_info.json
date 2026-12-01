@@ -34,5 +34,7 @@
   "save_stats": false
  },
  "best_hash_difficulty": 0.0142,
- "reset_reason": "software"
+ "reset_reason": "software",
+ "candidates_16bit": 1093,
+ "screens": 4
 }
