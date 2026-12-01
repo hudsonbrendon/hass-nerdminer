@@ -210,6 +210,39 @@
           "external": "Reset externo",
           "unknown": "Desconhecido"
         }
+      },
+      "credited_difficulty": {
+        "name": "Dificuldade creditada"
+      },
+      "credited_difficulty_day": {
+        "name": "Dificuldade creditada (24 h)"
+      },
+      "block_candidates": {
+        "name": "Candidatos a bloco"
+      },
+      "fee_economy": {
+        "name": "Taxa (econômica)"
+      },
+      "fee_minimum": {
+        "name": "Taxa (mínima)"
+      },
+      "blocks_to_retarget": {
+        "name": "Blocos até o ajuste"
+      },
+      "previous_retarget": {
+        "name": "Último ajuste de dificuldade"
+      },
+      "block_time_avg": {
+        "name": "Tempo médio de bloco"
+      },
+      "hostname": {
+        "name": "Nome na rede"
+      },
+      "candidates_16bit": {
+        "name": "Candidatos de 16 bits"
+      },
+      "screen": {
+        "name": "Tela atual"
       }
     },
     "binary_sensor": {

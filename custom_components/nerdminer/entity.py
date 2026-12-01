@@ -45,6 +45,7 @@ class NerdMinerEntity(CoordinatorEntity[_Coordinator]):
                 manufacturer="BitMaker / LilyGo",
                 model=info.get("board", "NerdMiner"),
                 sw_version=info.get("version"),
+                hw_version=info.get("chip"),
                 configuration_url=f"http://{coordinator.api.host}",
             )
         elif isinstance(coordinator, PoolCoordinator):

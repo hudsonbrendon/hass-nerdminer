@@ -210,6 +210,39 @@
           "external": "External reset",
           "unknown": "Unknown"
         }
+      },
+      "credited_difficulty": {
+        "name": "Credited difficulty"
+      },
+      "credited_difficulty_day": {
+        "name": "Credited difficulty (24 h)"
+      },
+      "block_candidates": {
+        "name": "Block candidates"
+      },
+      "fee_economy": {
+        "name": "Fee (economy)"
+      },
+      "fee_minimum": {
+        "name": "Fee (minimum)"
+      },
+      "blocks_to_retarget": {
+        "name": "Blocks to difficulty adjustment"
+      },
+      "previous_retarget": {
+        "name": "Previous difficulty change"
+      },
+      "block_time_avg": {
+        "name": "Average block time"
+      },
+      "hostname": {
+        "name": "Hostname"
+      },
+      "candidates_16bit": {
+        "name": "16-bit candidates"
+      },
+      "screen": {
+        "name": "Current screen"
       }
     },
     "binary_sensor": {

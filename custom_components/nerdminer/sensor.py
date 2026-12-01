@@ -200,6 +200,23 @@ POOL_SENSORS: tuple[NerdMinerSensorDescription, ...] = (
         value_fn=lambda d, rt: _acc(d, "acceptedSharesLastDay"),
     ),
     NerdMinerSensorDescription(
+        key="credited_difficulty",
+        state_class=TOTAL_INC,
+        suggested_display_precision=2,
+        value_fn=lambda d, rt: _num(_acc(d, "totalCreditedDifficulty")),
+    ),
+    NerdMinerSensorDescription(
+        key="credited_difficulty_day",
+        state_class=MEASURE,
+        suggested_display_precision=2,
+        value_fn=lambda d, rt: _num(_acc(d, "creditedDifficultyLastDay")),
+    ),
+    NerdMinerSensorDescription(
+        key="block_candidates",
+        state_class=TOTAL_INC,
+        value_fn=lambda d, rt: _acc(d, "blockCandidateCount"),
+    ),
+    NerdMinerSensorDescription(
         key="last_share",
         device_class=SensorDeviceClass.TIMESTAMP,
         value_fn=lambda d, rt: _ts(_acc(d, "latestShareAt")),
@@ -272,6 +289,39 @@ NETWORK_SENSORS: tuple[NerdMinerSensorDescription, ...] = (
         value_fn=lambda d, rt: (d.get("fees") or {}).get("hourFee"),
     ),
     NerdMinerSensorDescription(
+        key="fee_economy",
+        native_unit_of_measurement=SAT_VB,
+        state_class=MEASURE,
+        value_fn=lambda d, rt: (d.get("fees") or {}).get("economyFee"),
+    ),
+    NerdMinerSensorDescription(
+        key="fee_minimum",
+        native_unit_of_measurement=SAT_VB,
+        state_class=MEASURE,
+        value_fn=lambda d, rt: (d.get("fees") or {}).get("minimumFee"),
+    ),
+    NerdMinerSensorDescription(
+        key="blocks_to_retarget",
+        state_class=MEASURE,
+        value_fn=lambda d, rt: (d.get("adjustment") or {}).get("remainingBlocks"),
+    ),
+    NerdMinerSensorDescription(
+        key="previous_retarget",
+        native_unit_of_measurement=PERCENTAGE,
+        state_class=MEASURE,
+        suggested_display_precision=2,
+        value_fn=lambda d, rt: (d.get("adjustment") or {}).get("previousRetarget"),
+    ),
+    NerdMinerSensorDescription(
+        key="block_time_avg",
+        device_class=SensorDeviceClass.DURATION,
+        native_unit_of_measurement=UnitOfTime.MINUTES,
+        state_class=MEASURE,
+        suggested_display_precision=1,
+        value_fn=lambda d, rt: (_num((d.get("adjustment") or {}).get("timeAvg")) or 0) / 60000
+        or None,
+    ),
+    NerdMinerSensorDescription(
         key="difficulty_change",
         native_unit_of_measurement=PERCENTAGE,
         state_class=MEASURE,
@@ -341,6 +391,10 @@ MINER_SENSORS: tuple[NerdMinerSensorDescription, ...] = (
         key="boot_time",
         device_class=SensorDeviceClass.TIMESTAMP,
         value_fn=lambda d, rt: _boot_time(d),
+    ),
+    NerdMinerSensorDescription(
+        key="screen",
+        value_fn=lambda d, rt: None if d.get("screen") is None else d["screen"] + 1,
     ),
     NerdMinerSensorDescription(
         key="total_hashes",
@@ -426,6 +480,17 @@ MINER_SENSORS: tuple[NerdMinerSensorDescription, ...] = (
         suggested_display_precision=0,
         entity_category=DIAG,
         value_fn=lambda d, rt: d.get("free_heap"),
+    ),
+    NerdMinerSensorDescription(
+        key="hostname",
+        entity_category=DIAG,
+        value_fn=lambda d, rt: d.get("hostname"),
+    ),
+    NerdMinerSensorDescription(
+        key="candidates_16bit",
+        state_class=TOTAL_INC,
+        entity_category=DIAG,
+        value_fn=lambda d, rt: d.get("candidates_16bit"),
     ),
     NerdMinerSensorDescription(
         key="ip_address",
